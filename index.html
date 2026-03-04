@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matrice de légitimité contrariante</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1c13;--bg-card:#0f2419;--bg-input:#132e1f;--border:#1f4030;--border-light:#2a5a3a;--sage:#8aab90;--sage-dim:#5a7a60;--cream:#d8e6da;--white:#eaf2eb;--accent:#4a9a6a;--accent-glow:#3a8a5a;--red-brick:#9b4a4a;--amber:#c4a44a;--green-score:#3a9a5a;--red-score:#9a4a3a;--fd:'Cormorant Garamond',Georgia,serif;--fb:'Outfit',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--cream);font-family:var(--fb);min-height:100vh;overflow-x:hidden}
+body::after{content:'';position:fixed;inset:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:9999}
+.ctn{max-width:880px;margin:0 auto;padding:0 24px}
+header{padding:48px 0 40px;border-bottom:1px solid var(--border);animation:fi .8s ease}
+.ey{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--sage-dim);font-weight:600;margin-bottom:16px}
+h1{font-family:var(--fd);font-size:clamp(32px,5vw,48px);font-weight:400;color:var(--white);line-height:1.15;margin-bottom:12px}
+.sub{font-size:15px;color:var(--sage);line-height:1.6;max-width:640px;font-weight:300}
+.intro{padding:40px 0 20px;animation:su .6s ease .1s both}
+.ib{background:var(--bg-card);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:28px}
+.ib h2{font-family:var(--fd);font-size:22px;font-weight:600;color:var(--white);margin-bottom:14px}
+.ib p{font-size:14px;color:var(--sage);line-height:1.75;font-weight:300;margin-bottom:12px}
+.ib p:last-child{margin-bottom:0}
+.ib strong{color:var(--cream);font-weight:500}
+.cl{display:inline-block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--accent);font-weight:600;background:rgba(74,154,106,.1);padding:3px 10px;border-radius:4px;margin:2px 6px 2px 0}
+section{padding:32px 0}
+.sl{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--sage-dim);font-weight:600;margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.sl::after{content:'';flex:1;height:1px;background:var(--border)}
+.bir{display:flex;gap:10px;margin-bottom:16px}
+.bir input{flex:1;padding:14px 18px;background:var(--bg-input);border:1px solid var(--border);border-radius:8px;color:var(--cream);font-family:var(--fb);font-size:14px;font-weight:300;outline:none;transition:border-color .3s,box-shadow .3s}
+.bir input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(74,154,106,.15)}
+.bir input::placeholder{color:var(--sage-dim)}
+.btn{padding:14px 24px;border:none;border-radius:8px;font-family:var(--fb);font-size:14px;font-weight:600;cursor:pointer;transition:all .25s;white-space:nowrap}
+.bp{background:var(--accent);color:#fff}
+.bp:hover{background:var(--accent-glow);transform:translateY(-1px);box-shadow:0 4px 16px rgba(74,154,106,.3)}
+.bl{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.bc{display:flex;align-items:center;gap:14px;padding:12px 16px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;animation:su .3s ease both}
+.blet{font-family:var(--fd);font-size:22px;font-weight:700;color:var(--accent);width:28px;text-align:center;flex-shrink:0}
+.bt{flex:1;font-size:14px;color:var(--cream);font-weight:300}
+.brem{background:none;border:none;color:var(--sage-dim);cursor:pointer;font-size:18px;padding:4px 8px;border-radius:4px;transition:color .2s}
+.brem:hover{color:var(--red-brick)}
+.mw{overflow-x:auto;margin:0 -24px;padding:0 24px}
+table.mx{width:100%;border-collapse:separate;border-spacing:0;min-width:660px}
+.mx th{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--sage-dim);padding:14px 10px;text-align:center;border-bottom:2px solid var(--border);background:var(--bg)}
+.mx th.cc{text-align:left;min-width:340px;padding-left:20px}
+.mx th.bco{min-width:130px;border-left:3px solid var(--bg);background:var(--bg-card);color:var(--accent);font-family:var(--fd);font-size:20px;font-weight:700;letter-spacing:0}
+.mx td{padding:0;border-bottom:1px solid var(--border)}
+.cce{padding:20px}
+.ct{display:flex;align-items:baseline;gap:12px;margin-bottom:8px}
+.cn{font-family:var(--fd);font-size:28px;font-weight:700;color:var(--border-light);flex-shrink:0}
+.cq{font-size:14px;color:var(--cream);line-height:1.5;font-weight:500}
+.ce{font-size:13px;color:var(--sage);line-height:1.6;font-weight:300;margin-bottom:6px;padding-left:40px}
+.cs{font-size:11px;color:var(--sage-dim);font-weight:300;padding-left:40px}
+.cht{display:inline-block;font-size:10px;letter-spacing:.5px;background:rgba(74,154,106,.12);color:var(--accent);padding:2px 8px;border-radius:3px;font-weight:600;margin-right:4px}
+.sc{text-align:center;padding:16px 12px;vertical-align:middle;border-left:3px solid var(--bg)}
+.sss{display:flex;justify-content:center;gap:8px}
+.sb{width:40px;height:40px;border-radius:8px;border:1px solid var(--border);background:var(--bg-input);color:var(--sage-dim);font-family:var(--fd);font-size:18px;font-weight:600;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center}
+.sb:hover{border-color:var(--sage);color:var(--cream);transform:scale(1.08)}
+.sb.s1{background:rgba(154,74,58,.3);border-color:var(--red-score);color:#e08070}
+.sb.s2{background:rgba(196,164,74,.25);border-color:var(--amber);color:#e0c860}
+.sb.s3{background:rgba(58,154,90,.3);border-color:var(--green-score);color:#70d090}
+.trow td{padding:20px 10px;border-bottom:none;border-top:2px solid var(--border)}
+.tl{font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--sage);padding-left:20px}
+.tsc{text-align:center;border-left:3px solid var(--bg)}
+.tn{font-family:var(--fd);font-size:36px;font-weight:700;line-height:1;margin-bottom:6px}
+.tv{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:3px 10px;border-radius:20px;display:inline-block}
+.vg{background:rgba(58,154,90,.2);color:#70d090}
+.vm{background:rgba(196,164,74,.2);color:#e0c860}
+.vw{background:rgba(154,74,58,.2);color:#e08070}
+.leg{margin-top:32px;padding:24px;background:var(--bg-card);border:1px solid var(--border);border-radius:10px}
+.lgt{font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--sage-dim);margin-bottom:16px}
+.lgi{display:flex;gap:32px;flex-wrap:wrap}
+.lii{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--sage);font-weight:300}
+.ld{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+.recc{margin-top:40px;padding:32px;border-radius:12px;border:1px solid var(--border-light);background:linear-gradient(135deg,rgba(58,154,90,.08),rgba(15,36,25,.8));animation:fi .5s ease}
+.recc h3{font-family:var(--fd);font-size:24px;font-weight:400;color:var(--white);margin-bottom:12px}
+.recc p{font-size:14px;color:var(--sage);line-height:1.7;font-weight:300;margin-bottom:12px}
+.recc p:last-child{margin-bottom:0}
+.recc strong{color:var(--cream);font-weight:500}
+.empt{text-align:center;padding:64px 24px;color:var(--sage-dim);font-size:14px;font-weight:300;border:1px dashed var(--border);border-radius:12px;margin-top:8px}
+#xbar{margin-top:32px;text-align:center;display:none}
+footer{padding:40px 0;border-top:1px solid var(--border);text-align:center}
+footer p{font-size:12px;color:var(--sage-dim);font-weight:300}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+@keyframes su{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:640px){header{padding:32px 0 28px}section{padding:24px 0}.lgi{flex-direction:column;gap:12px}.sb{width:34px;height:34px;font-size:15px}.ce,.cs{padding-left:0}.ct{flex-direction:column;gap:4px}}
+</style>
+</head>
+<body>
+<div class="ctn">
+<header>
+  <div class="ey">Chapitre 5 · outil 1</div>
+  <h1>Matrice de légitimité contrariante</h1>
+  <p class="sub">Vous avez identifié plusieurs croyances contrariantes. Mais laquelle avez-vous la légitimité de défendre ? Celle qui sonne le mieux, ou celle que vous pouvez prouver ?</p>
+</header>
+
+<div class="intro"><div class="ib">
+  <h2>À quoi sert cet outil ?</h2>
+  <p>Le chapitre 5 vous propose sept méthodes pour identifier vos croyances contrariantes : le test de l'irritation, l'approche des clichés, les trois cercles du monopole personnel, l'inversion des causalités, et d'autres encore. À la fin de ces exercices, vous avez probablement entre deux et cinq croyances candidates. C'est normal. Mais <strong>le piège est de choisir celle qui sonne le mieux plutôt que celle que vous pouvez défendre</strong>.</p>
+  <p>Cette matrice fait passer chaque croyance au crible de <strong>six critères de légitimité</strong>, tirés directement des chapitres précédents et suivants du livre. Elle croise votre expertise (chapitre 2), vos preuves vécues (chapitre 2), les douleurs de votre audience (chapitre 4), la distinction contrariant/controversé (chapitre 5), la durabilité dans le temps (chapitre 8) et la clarté de la formulation (KPI du chapitre 5).</p>
+  <p><strong>Où se situe cet outil dans le livre ?</strong> Il se place entre les sept méthodes d'identification et le differentiation breakdown. Les méthodes vous donnent des croyances candidates. Cette matrice les filtre. Le differentiation breakdown formalise celle que vous retenez.</p>
+  <p><span class="cl">Ch. 2</span> Banque de crédibilité <span class="cl">Ch. 4</span> Points de douleur <span class="cl">Ch. 5</span> Croyance contrariante <span class="cl">Ch. 8</span> Prison de marque <span class="cl">Ch. 10</span> Manifeste</p>
+</div></div>
+
+<section>
+  <div class="sl">Vos croyances contrariantes</div>
+  <div class="bir">
+    <input type="text" id="inp" placeholder="Ex : Optimiser pour la confiance, pas la viralité" maxlength="140">
+    <button class="btn bp" onclick="addB()">Ajouter</button>
+  </div>
+  <div class="bl" id="blist"></div>
+</section>
+
+<section>
+  <div class="sl">Matrice de validation</div>
+  <div id="mArea"></div>
+</section>
+
+<div class="leg">
+  <div class="lgt">Échelle de score</div>
+  <div class="lgi">
+    <div class="lii"><div class="ld" style="background:#e08070"></div>1 = Non / Pas encore</div>
+    <div class="lii"><div class="ld" style="background:#e0c860"></div>2 = Partiellement / En construction</div>
+    <div class="lii"><div class="ld" style="background:#70d090"></div>3 = Oui / Solidement</div>
+  </div>
+</div>
+
+<div id="recArea"></div>
+<div id="xbar">
+  <button class="btn bp" onclick="xDocx()" style="padding:16px 36px;font-size:15px">📄 Exporter en Word (.docx)</button>
+  <p style="font-size:12px;color:var(--sage-dim);margin-top:10px;font-weight:300">Télécharge votre matrice remplie au format Word, dans le style du workbook</p>
+</div>
+
+<footer><p>Personal Branding — Benjamin Chaminade · Chapitre 5</p></footer>
+</div>
+
+<script>
+var CR=[
+{n:"01",q:"Cette croyance émerge-t-elle de ma barre verticale ?",e:"Votre croyance contrariante doit naître de votre domaine d’expertise principal, celui où votre crédibilité est la plus solide. Si elle vient d’une barre horizontale ou d’un intérêt périphérique, vous n’aurez pas assez de poids pour la défendre quand elle sera contestée.",s:"Diagnostic en T (ch. 5) + banque de crédibilité (ch. 2)",t:["Ch. 2","Ch. 5"]},
+{n:"02",q:"Ai-je au moins trois preuves vécues pour la soutenir ?",e:"Pas des statistiques trouvées en ligne ni des citations d’experts. Des expériences que vous avez traversées personnellement, avec des détails suffisamment précis pour qu’un imposteur ne puisse pas les inventer. C’est ce que le chapitre 2 appelle votre banque de crédibilité.",s:"Banque de crédibilité (ch. 2)",t:["Ch. 2"]},
+{n:"03",q:"Cette croyance résout-elle un problème douloureux de mon client idéal ?",e:"Une croyance contrariante brillante mais déconnectée des douleurs de votre audience ne génèrera ni engagement ni conversion. Vérifiez que votre position répond directement à l’un des problèmes identifiés au chapitre 4, ceux pour lesquels vos clients cherchent activement une solution.",s:"Points de douleur (ch. 4)",t:["Ch. 4"]},
+{n:"04",q:"Est-ce contrariant ou controversé ?",e:"Une croyance contrariante est une conviction professionnelle sincère qui va à contre-courant. Une croyance controversée est une provocation qui divise sans apporter de valeur. Le test : est-ce que je défendrais cette position devant mon meilleur client, en face à face, sans malaise ?",s:"Section contrariant vs controversé (ch. 5)",t:["Ch. 5"]},
+{n:"05",q:"Pourrais-je encore défendre cette croyance dans cinq ans ?",e:"Les croyances qui reposent sur une tendance du moment deviennent des ancres qui vous tirent vers le fond quand la tendance passe. Votre croyance doit reposer sur un principe durable, pas sur un outil ou une mode.",s:"Prison de marque (ch. 8) + collines à mourir",t:["Ch. 8"]},
+{n:"06",q:"Puis-je la formuler en moins de 15 mots ?",e:"Si vous n’arrivez pas à condenser votre croyance en moins de quinze mots, c’est qu’elle n’est pas encore assez affinée. Et si elle n’est pas formulable simplement, elle ne sera pas répétable, donc pas mémorable.",s:"KPI du chapitre 5 + manifeste (ch. 10)",t:["Ch. 5","Ch. 10"]}
+];
+var MX=CR.length*3,TG=Math.ceil(MX*.78),TM=Math.ceil(MX*.56);
+var B=[],S={};
+document.getElementById("inp").addEventListener("keydown",function(e){if(e.key==="Enter")addB()});
+
+function addB(){var el=document.getElementById("inp"),t=el.value.trim();if(!t||B.length>=6)return;B.push(t);S[B.length-1]={};el.value="";doRender()}
+function remB(i){B.splice(i,1);var ns={};B.forEach(function(_,j){ns[j]=S[j>=i?j+1:j]||{}});S=ns;doRender()}
+function setS(b,c,v){if(!S[b])S[b]={};if(S[b][c]===v){delete S[b][c]}else{S[b][c]=v}doRender()}
+function gT(b){var s=S[b]||{},sum=0,cnt=0;CR.forEach(function(_,i){if(s[i]){sum+=s[i];cnt++}});return{sum:sum,ok:cnt===CR.length}}
+function vd(t){if(t>=TG)return{x:"Légitime",c:"vg"};if(t>=TM)return{x:"À renforcer",c:"vm"};return{x:"Prématurée",c:"vw"}}
+function tcl(t){if(t>=TG)return"#70d090";if(t>=TM)return"#e0c860";return"#e08070"}
+function L(i){return String.fromCharCode(65+i)}
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+
+function doRender(){
+  document.getElementById("blist").innerHTML=B.map(function(b,i){
+    return '<div class="bc" style="animation-delay:'+i*.05+'s"><div class="blet">'+L(i)+'</div><div class="bt">'+esc(b)+'</div><button class="brem" onclick="remB('+i+')">×</button></div>'
+  }).join("");
+
+  var area=document.getElementById("mArea");
+  if(!B.length){area.innerHTML='<div class="empt">Ajoutez au moins une croyance contrariante pour afficher la matrice.</div>';document.getElementById("recArea").innerHTML="";document.getElementById("xbar").style.display="none";return}
+
+  var h='<div class="mw"><table class="mx"><thead><tr><th class="cc">Critère de légitimité</th>';
+  B.forEach(function(_,i){h+='<th class="bco">'+L(i)+'</th>'});
+  h+='</tr></thead><tbody>';
+
+  CR.forEach(function(c,ci){
+    h+='<tr><td class="cce"><div class="ct"><div class="cn">'+c.n+'</div><div class="cq">'+c.q+'</div></div><div class="ce">'+c.e+'</div><div class="cs">'+c.t.map(function(ch){return'<span class="cht">'+ch+'</span>'}).join("")+' '+c.s+'</div></td>';
+    B.forEach(function(_,bi){
+      var cur=(S[bi]||{})[ci];
+      h+='<td class="sc"><div class="sss">';
+      [1,2,3].forEach(function(v){h+='<button class="sb'+(cur===v?' s'+v:'')+'" onclick="setS('+bi+','+ci+','+v+')">'+v+'</button>'});
+      h+='</div></td>'
+    });
+    h+='</tr>'
+  });
+
+  h+='<tr class="trow"><td class="tl">Score total / '+MX+'</td>';
+  B.forEach(function(_,bi){
+    var r=gT(bi),v=vd(r.sum),co=tcl(r.sum);
+    h+='<td class="tsc"><div class="tn" style="color:'+(r.ok?co:'var(--sage-dim)')+'">'+(r.ok?r.sum:(r.sum||'—'))+'</div>'+(r.ok?'<span class="tv '+v.c+'">'+v.x+'</span>':'<span style="font-size:10px;color:var(--sage-dim)">incomplet</span>')+'</td>'
+  });
+  h+='</tr></tbody></table></div>';
+  area.innerHTML=h;
+
+  var el=document.getElementById("recArea");
+  var done=B.map(function(b,i){var r=gT(i);return{t:b,l:L(i),s:r.sum,ok:r.ok}}).filter(function(x){return x.ok});
+  if(!done.length){el.innerHTML="";document.getElementById("xbar").style.display="none";return}
+
+  var leg=done.filter(function(x){return x.s>=TG});
+  var ren=done.filter(function(x){return x.s>=TM&&x.s<TG});
+  var pre=done.filter(function(x){return x.s<TM});
+  var r='<div class="recc"><h3>Verdict</h3>';
+  if(leg.length>0){r+='<p>';if(leg.length===1){r+='Votre croyance <strong>'+leg[0].l+'</strong> ('+leg[0].s+'/'+MX+') est celle que vous avez la légitimité de porter publiquement. Elle émerge de votre expertise, vous avez les preuves pour la soutenir, elle répond à un vrai problème de votre audience, et elle est suffisamment durable et formulable pour devenir le cœur de votre manifeste au chapitre 10. C’est sur celle-ci que vous devriez doubler.'}else{r+='Vous avez '+leg.length+' croyances légitimes : '+leg.map(function(x){return'<strong>'+x.l+'</strong> ('+x.s+'/'+MX+')'}).join(", ")+'. Si vous devez en choisir une seule, prenez celle qui vous fait le plus vibrer.'}r+='</p>'}
+  if(ren.length>0){r+='<p>'+ren.map(function(x){return'<strong>'+x.l+'</strong> ('+x.s+'/'+MX+')'}).join(", ")+' : à renforcer. Regardez quels critères scorent à 1 ou 2. S’il vous manque des preuves vécues, retournez au chapitre 2. Si le lien avec les douleurs clients est faible, retournez au chapitre 4.</p>'}
+  if(pre.length>0){r+='<p>'+pre.map(function(x){return'<strong>'+x.l+'</strong> ('+x.s+'/'+MX+')'}).join(", ")+' : prématurée'+(pre.length>1?'s':'')+'. Construisez d’abord votre barre verticale et accumulez des preuves terrain.</p>'}
+  r+='</div>';
+  el.innerHTML=r;
+  document.getElementById("xbar").style.display="block";
+}
+doRender();
+
+function xDocx(){
+  var DK="#0D1F17",GN="#2A6A4A",RD="#9B3B3B",GY="#6B7B6B",DT="#1A2E1A";
+  var d='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><style>';
+  d+='@page{size:A4;margin:2cm}body{font-family:Arial,sans-serif;font-size:11pt;color:#1A2E1A}';
+  d+='h1{font-family:Georgia,serif;font-size:24pt;color:#1A2E1A;margin-bottom:6pt}';
+  d+='h2{font-family:Georgia,serif;font-size:16pt;color:#1A2E1A;margin-top:18pt;margin-bottom:8pt}';
+  d+='h3{font-family:Georgia,serif;font-size:13pt;color:#1A2E1A;margin-top:14pt;margin-bottom:6pt}';
+  d+='.ey{font-size:9pt;letter-spacing:2pt;text-transform:uppercase;color:#2A6A4A;font-weight:bold}';
+  d+='.sub{font-size:10pt;color:#6B7B6B;font-style:italic}';
+  d+='table{border-collapse:collapse;width:100%;margin:10pt 0}';
+  d+='th{background:#0D1F17;color:#FFFFFF;font-family:Georgia,serif;font-size:9pt;padding:8pt 6pt;border:1pt solid #2A6A4A;text-align:center}';
+  d+='th.left{text-align:left}';
+  d+='.rh{background:#9B3B3B}';
+  d+='td{border:1pt solid #2A6A4A;padding:6pt;font-size:10pt;vertical-align:top}';
+  d+='.alt{background:#F2F5F0}';
+  d+='.ctr{text-align:center}';
+  d+='.num{font-family:Georgia,serif;font-size:14pt;font-weight:bold;text-align:center}';
+  d+='.g{color:#2A6A4A}.r{color:#9A4A3A}.y{color:#8A7A2A}';
+  d+='.note{font-size:9pt;color:#6B7B6B;font-style:italic}';
+  d+='hr{border:none;border-top:3pt solid #2A6A4A;margin:12pt 0}';
+  d+='</style></head><body>';
+
+  d+='<p class="ey">CHAPITRE 5 · OUTIL 1</p>';
+  d+='<h1>Matrice de légitimité contrariante</h1>';
+  d+='<p class="sub">Vos croyances contrariantes passées au crible de 6 critères de légitimité</p>';
+  d+='<hr>';
+  d+='<p style="font-size:10pt">Personal Branding — Benjamin Chaminade</p>';
+  d+='<br clear="all" style="page-break-before:always">';
+
+  // Croyances
+  d+='<h2>Vos croyances contrariantes</h2>';
+  d+='<table><tr><th class="rh" style="width:30pt">#</th><th class="rh left">Croyance contrariante</th></tr>';
+  B.forEach(function(b,i){d+='<tr class="'+(i%2?"alt":"")+'"><td class="ctr" style="font-family:Georgia;font-size:12pt;font-weight:bold;color:#2A6A4A">'+L(i)+'</td><td>'+esc(b)+'</td></tr>'});
+  d+='</table>';
+  d+='<br clear="all" style="page-break-before:always">';
+
+  // Matrice
+  d+='<h2>Matrice de validation</h2>';
+  d+='<p class="note">Échelle : 1 = Non / Pas encore | 2 = Partiellement | 3 = Oui / Solidement</p>';
+  d+='<table><tr><th class="left" style="width:45%">Critère</th>';
+  B.forEach(function(_,i){d+='<th>'+L(i)+'</th>'});
+  d+='</tr>';
+
+  CR.forEach(function(c,ci){
+    d+='<tr class="'+(ci%2?"alt":"")+'"><td><strong style="font-family:Georgia;color:#A8BFA8">'+c.n+'</strong> <strong>'+c.q+'</strong><br><span class="note">'+c.e+'</span></td>';
+    B.forEach(function(_,bi){
+      var v=(S[bi]||{})[ci];
+      var txt=v?String(v):"—";
+      var cls=v===3?"g":v===2?"y":v===1?"r":"";
+      d+='<td class="num '+cls+'">'+txt+'</td>'
+    });
+    d+='</tr>'
+  });
+
+  // Totals
+  d+='<tr style="border-top:3pt solid #2A6A4A"><td><strong>TOTAL / '+MX+'</strong></td>';
+  B.forEach(function(_,bi){
+    var r=gT(bi),v=vd(r.sum);
+    var cls=r.ok?(r.sum>=TG?"g":r.sum>=TM?"y":"r"):"";
+    d+='<td class="num '+cls+'">'+(r.ok?r.sum+' — '+v.x:(r.sum||"—"))+'</td>'
+  });
+  d+='</tr></table>';
+
+  // Verdict
+  var done=B.map(function(b,i){var r=gT(i);return{t:b,l:L(i),s:r.sum,ok:r.ok}}).filter(function(x){return x.ok});
+  if(done.length>0){
+    d+='<h2>Verdict</h2>';
+    var le=done.filter(function(x){return x.s>=TG}),re=done.filter(function(x){return x.s>=TM&&x.s<TG}),pr=done.filter(function(x){return x.s<TM});
+    if(le.length){d+='<p>'+(le.length===1?'Croyance <strong>'+le[0].l+'</strong> ('+le[0].s+'/'+MX+') : <strong class="g">LÉGITIME</strong>. C’est celle que vous avez la légitimité de porter publiquement. Doublez dessus.':'Croyances légitimes : '+le.map(function(x){return'<strong>'+x.l+'</strong> ('+x.s+'/'+MX+')'}).join(", ")+'. Choisissez celle qui vous fait le plus vibrer.')+'</p>'}
+    if(re.length){d+='<p>'+re.map(function(x){return'<strong>'+x.l+'</strong> ('+x.s+'/'+MX+')'}).join(", ")+' : <strong class="y">À RENFORCER</strong>. Regardez quels critères scorent bas et retournez aux chapitres concernés.</p>'}
+    if(pr.length){d+='<p>'+pr.map(function(x){return'<strong>'+x.l+'</strong> ('+x.s+'/'+MX+')'}).join(", ")+' : <strong class="r">PRÉMATURÉE'+(pr.length>1?'S':'')+'</strong>. Construisez d’abord votre barre verticale.</p>'}
+  }
+
+  d+='</body></html>';
+  var blob=new Blob([d],{type:'application/msword'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='matrice-legitimite-contrariante.doc';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(a.href);
+}
+</script>
+</body>
+</html>
